@@ -28,9 +28,14 @@ public class SmoothHealViewer : HealthViewer
 
     private IEnumerator SmoothChangeRoutine(float targetFillAmount)
     {
-        while (!Mathf.Approximately(_healthBar.fillAmount, targetFillAmount))
+
+        float startFillAmount = _healthBar.fillAmount;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < 1f)
         {
-            _healthBar.fillAmount = Mathf.MoveTowards(_healthBar.fillAmount, targetFillAmount, _smoothSpeed * Time.deltaTime);
+            elapsedTime += Time.deltaTime * _smoothSpeed;
+            _healthBar.fillAmount = Mathf.Lerp(startFillAmount, targetFillAmount, Mathf.Clamp01(elapsedTime));
 
             yield return null;
         }
