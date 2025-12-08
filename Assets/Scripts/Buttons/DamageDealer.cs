@@ -2,9 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DamageDealer : MonoBehaviour
+public class DamageDealer : Buttons
 {
-    [SerializeField] private Health _health;
     [SerializeField] private Button _buttonForDamage;
     [SerializeField] private float _damage;
 
@@ -12,10 +11,15 @@ public class DamageDealer : MonoBehaviour
 
     private void OnEnable()
     {
-        _buttonForDamage.onClick.AddListener(DamageComplete);
+        _buttonForDamage.onClick.AddListener(OnButtonClick);
     }
 
-    private void DamageComplete()
+    private void OnDisable()
+    {
+        _buttonForDamage.onClick.RemoveListener(OnButtonClick);
+    }
+
+    protected override void OnButtonClick()
     {
         DamageCompleted?.Invoke(_damage);
     }

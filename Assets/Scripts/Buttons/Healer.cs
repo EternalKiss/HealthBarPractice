@@ -2,9 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Healer : MonoBehaviour
+public class Healer : Buttons
 {
-    [SerializeField] private Health _health;
     [SerializeField] private Button _buttonForHeal;
     [SerializeField] private float _healAmount = 20f;
 
@@ -12,20 +11,15 @@ public class Healer : MonoBehaviour
 
     private void OnEnable()
     {
-        _buttonForHeal.onClick.AddListener(GetHeal);
+        _buttonForHeal.onClick.AddListener(OnButtonClick);
     }
 
     private void OnDisable()
     {
-        _buttonForHeal.onClick.RemoveListener(GetHeal);
+        _buttonForHeal.onClick.RemoveListener(OnButtonClick);
     }
 
-    public void Heal()
-    {
-        _health.SetValue(_healAmount);
-    }
-
-    private void GetHeal()
+    protected override void OnButtonClick()
     {
         Healed?.Invoke(_healAmount);
     }

@@ -1,18 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthViewer : MonoBehaviour
+public class HealthViewer : HealthBarViewer
 {
-    [SerializeField] private Health _playerHealth;
-    [SerializeField] private Image _healthBar;
+    [SerializeField] protected Image _healthBar;
 
-    private void OnEnable()
+    protected override void SetValue(float health, float maxHealth)
     {
-        _playerHealth.HealthChanged += SetValue;
-    }
-
-    private void SetValue()
-    {
-        _healthBar.fillAmount = _playerHealth.CurrentHealth / _playerHealth.MaxHealth;
+        _healthBar.fillAmount = health / maxHealth;
     }
 }

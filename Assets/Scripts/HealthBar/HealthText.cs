@@ -1,23 +1,12 @@
 using TMPro;
 using UnityEngine;
 
-public class HealthText : MonoBehaviour
+public class HealthText : HealthBarViewer
 {
-    [SerializeField] private Health _playerHealth;
     [SerializeField] private TextMeshProUGUI _viewer;
 
-    private void Awake()
+    protected override void SetValue(float health, float maxHealth)
     {
-        _viewer.text = $"{_playerHealth.CurrentHealth} / {_playerHealth.MaxHealth}";
-    }
-
-    private void OnEnable()
-    {
-        _playerHealth.HealthChanged += SetValue;
-    }
-
-    private void SetValue()
-    {
-        _viewer.text = $"{_playerHealth.CurrentHealth} / { _playerHealth.MaxHealth}";
+        _viewer.text = $"{health} / {maxHealth}";
     }
 }

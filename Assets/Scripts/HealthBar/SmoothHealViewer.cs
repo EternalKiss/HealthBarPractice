@@ -1,39 +1,28 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
-public class SmoothHealViewer : MonoBehaviour
+public class SmoothHealViewer : HealthViewer
 {
-    [SerializeField] private Health _playerHealth;
-    [SerializeField] private Image _healthBar;
     [SerializeField] private float _smoothSpeed = 2f;
 
     private IEnumerator _smoothChangeCoroutine;
 
-    private void OnEnable()
-    {
-        _playerHealth.HealthChanged += OnHealthChanged;
-        _healthBar.fillAmount = _playerHealth.CurrentHealth / _playerHealth.MaxHealth;
-    }
-
     private void OnDisable()
     {
-        _playerHealth.HealthChanged -= OnHealthChanged;
-
         if (_smoothChangeCoroutine != null)
         {
             StopCoroutine(_smoothChangeCoroutine);
         }
     }
 
-    private void OnHealthChanged()
+    protected override void SetValue(float health, float maxHealth)
     {
         if (_smoothChangeCoroutine != null)
         {
             StopCoroutine(_smoothChangeCoroutine);
         }
 
-        _smoothChangeCoroutine = SmoothChangeRoutine(_playerHealth.CurrentHealth / _playerHealth.MaxHealth);
+        _smoothChangeCoroutine = SmoothChangeRoutine(health / maxHealth);
         StartCoroutine(_smoothChangeCoroutine);
     }
 

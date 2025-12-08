@@ -1,31 +1,56 @@
 using System;
 using UnityEngine;
 
-public class Health : MonoBehaviour 
+public class Health : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth;
+    [SerializeField] private DamageDealer _damageDealer;
+    [SerializeField] private Healer _healer;
 
-    private float _currentHealth;
+    private float _maxHealth = 100f;
+    private float _currentHealth = 100f;
 
-    public float MaxHealth => _maxHealth;
-    public float CurrentHealth => _currentHealth;
+    public event Action<float, float> HealthChanged;
 
-    public event Action HealthChanged;
-
-    private void Awake()
+    private void OnEnable()
     {
-        _currentHealth = _maxHealth;
+        _damageDealer.DamageCompleted += TakeDamage;
+        _healer.Healed += Heal;
     }
 
-    public void SetValue(float value)
+    private void Heal(float heal)
     {
-        _currentHealth = Mathf.Clamp(value, 0f, _maxHealth);
-        Debug.Log(_currentHealth);
-        HealthChange(); 
+        if(heal > 0)
+        {
+            _currentHealth += heal;
+            _currentHealth = CheckValidHealth();
+        }
+
+        HealthChanged?.Invoke(_currentHealth, _maxHealth);
     }
 
-    private void HealthChange()
+    private void TakeDamage(float damage)
     {
-        HealthChanged?.Invoke();
+        if(damage > 0)
+        {
+            _currentHealth -= damage;
+            _currentHealth = CheckValidHealth();
+        }
+
+        HealthChanged?.Invoke(_currentHealth, _maxHealth);
+    }
+
+    private float CheckValidHealth()
+    {
+        if (_currentHealth > _maxHealth)
+        {
+            return _maxHealth;
+        }
+        
+        if(_currentHealth < 0)
+        {
+            return 0;
+        }
+
+        return _currentHealth;
     }
 }
